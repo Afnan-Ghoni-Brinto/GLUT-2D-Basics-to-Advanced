@@ -24,7 +24,6 @@ float boardRight = 70;
 float boardBottom = 30;
 float boardTop = 70;
 
-// Draw Rectangle
 void drawRect(float x1, float y1, float x2, float y2)
 {
     glBegin(GL_QUADS);
@@ -37,7 +36,6 @@ void drawRect(float x1, float y1, float x2, float y2)
     glEnd();
 }
 
-// Draw Line
 void drawLine(float x1, float y1, float x2, float y2)
 {
     glBegin(GL_LINES);
@@ -48,7 +46,6 @@ void drawLine(float x1, float y1, float x2, float y2)
     glEnd();
 }
 
-// Draw Text
 void drawText(float x, float y, string text)
 {
     glRasterPos2f(x, y);
@@ -59,7 +56,6 @@ void drawText(float x, float y, string text)
     }
 }
 
-// Draw X
 void drawX(float centerX, float centerY)
 {
     glColor3f(0.0, 0.85, 1.0);
@@ -72,7 +68,6 @@ void drawX(float centerX, float centerY)
              centerX + 4, centerY - 4);
 }
 
-// Draw O
 void drawO(float centerX, float centerY)
 {
     glColor3f(1.0, 0.25, 0.65);
@@ -96,7 +91,6 @@ void drawO(float centerX, float centerY)
     glEnd();
 }
 
-// Check Winner
 int checkWinner()
 {
     // Check Rows
@@ -110,7 +104,6 @@ int checkWinner()
         }
     }
 
-    // Check Columns
     for (int j = 0; j < 3; j++)
     {
         if (board[0][j] != 0 &&
@@ -129,7 +122,6 @@ int checkWinner()
         return board[0][0];
     }
 
-    // Second Diagonal
     if (board[0][2] != 0 &&
         board[0][2] == board[1][1] &&
         board[1][1] == board[2][0])
@@ -140,7 +132,6 @@ int checkWinner()
     return 0;
 }
 
-// Check Draw
 bool checkDraw()
 {
     for (int i = 0; i < 3; i++)
@@ -157,7 +148,6 @@ bool checkDraw()
     return true;
 }
 
-// Reset Game
 void resetGame()
 {
     for (int i = 0; i < 3; i++)
@@ -175,7 +165,6 @@ void resetGame()
     glutPostRedisplay();
 }
 
-// Draw Board
 void drawBoard()
 {
     glColor3f(0.0, 0.85, 1.0);
@@ -188,7 +177,6 @@ void drawBoard()
     drawLine(30, 56.67, 70, 56.67);
 }
 
-// Draw Symbols
 void drawSymbols()
 {
     float cellSize = 40.0 / 3.0;
@@ -212,7 +200,6 @@ void drawSymbols()
     }
 }
 
-// Display Function
 void display()
 {
     glClear(GL_COLOR_BUFFER_BIT);
